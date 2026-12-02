@@ -1,0 +1,53 @@
+                                                       ==============================================
+                                                              #Data Transformation In DataBricks 🧱
+                                                       ==============================================
+
+🎮df = spark.read.format('csv')\
+    .option('inferSchema',True)\
+        .option('header',True)\
+            .load('/Volumes/workspace/pyspark_code/my_data(spark)/BigMart Sales.csv')  """ ---This returns the Data to work with """
+
+  ===========================
+🗿 WINDOWS FN()  :
+  ===========================
+🎮 from pyspark.sql.window  import Window 👾                               """Neccessary Imports"""
+
+📍# Row_Number                                                   """Used with windows FN() to provide unique Numbering of Data"""
+🎮 df.withColumn("str:col name",row_number().over(Window.orderBy('Item_Identifier'))).display()
+
+📍# Rank                                                         """Ranks Data in ordered numbering, missing number uniqueness for repeated Data"""
+🎮 df.withColumn("str:col_name",rank().over(Window.orderBy('Item_Identifier'))).display()
+
+📍# Dense_Rank                                                   """Ranking Data and giving duplicate data same Numbering"""
+🎮 df.withColumn("str:col_name",dense_rank().over(Window.orderBy('Item_Identifier'))).display()
+
+📍### Task : Window Fn()
+ # Show rank and Dense rank in One Code : Professional Standard
+🎮 df.withColumn("str:col_name",rank().over(Window.orderBy('Item_Identifier')))\
+         .withColumn("str:col-name",dense_rank().over(Window.orderBy('Item_Identifier'))).display()
+
+
+  ======================
+🗿 Cummulative Sum: Cum Sum()                                          """It's an accumulation of col items in a way you specified"""
+  ======================
+
+🎮 df.withColumn("cum_col",sum('Item_MRP').over(Window.orderBy('Item_MRP')\
+                             .rowsBetween(Window.unboundedPreceding,Window.currentRow))).display() 
+
+🎮 df.withColumn("cum_col",sum('Item_MRP').over(Window.orderBy('Item_MRP')\
+                             .rowsBetween(Window.unboundedPreceding,Window.unboundedFollowing))).display()
+
+
+                                                         ==========================
+                                                            🗿 USER DEFINED FN()
+                                                         ==========================
+📍#step 1 - create a function
+🎮def my_fnc(x):
+    return x+x
+
+📍# step 2 - create a udf
+🎮 my_create = udf(my_fnc)
+
+📍# step 3 - apply the udf
+🎮 df.withColumn("fnc_col",my_create('col 1')).display()
+
