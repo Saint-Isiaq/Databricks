@@ -1,5 +1,5 @@
                                                        ==============================================
-                                                              #Data Transformation In DataBricks 🧱
+                                                            👾Data Transformation In DataBricks 🧱
                                                        ==============================================
 
 🎮df = spark.read.format('csv')\
@@ -38,9 +38,9 @@
                              .rowsBetween(Window.unboundedPreceding,Window.unboundedFollowing))).display()
 
 
-                                                         ==========================
-                                                            🗿 USER DEFINED FN()
-                                                         ==========================
+                                   ==========================
+                                 🗿 USER DEFINED FN()                      """This is a function created by a user To carry out a specific assignment""" 
+                                   ==========================
 📍#step 1 - create a function
 🎮def my_fnc(x):
     return x+x
@@ -50,4 +50,85 @@
 
 📍# step 3 - apply the udf
 🎮 df.withColumn("fnc_col",my_create('col 1')).display()
+
+                                                                 =========----------=========
+                                                                    👾 DATA WRITING 
+                                                                  🐍 Writing Modes 👾
+                                                                  📍.APPEND
+                                                                  📍.Overwrite
+                                                                  📍.Error
+                                                                  📍.Ignore
+                                                                  =========----------=========
+
+📍.APPEND
+🎮df.write.format('csv')\
+       .mode('append')\
+         .save('/Volumes/workspace/pyspark_code/my_data(spark)/BigMart Sales')
+ #OR                                                                                           """Appends/Adds Data to an existing Data and replaces the old one"""
+                                                                                                           """Use With Caution, else you get missing old data"""
+🎮 df.write.format('csv')\
+       .mode('append')\
+          .option('path','/Volumes/workspace/pyspark_code/my_data(spark)/BigMart Sales')\
+            .save()
+
+📍.Overwrite
+df.write.format('csv')\
+    .mode('overwrite')\
+        .save('/Volumes/workspace/pyspark_code/my_data(spark)/BigMart Sales')                      """overwrite Data in an existing Table and replaces it completely:
+                                                                                                      data gets lost easily , use after having old data backup"""
+
+📍.ERROR
+🎮 df.write.format('csv')\
+       .mode('error')\
+         .save('/Volumes/workspace/pyspark_code/my_data(spark)/BigMart Sales')                       """Makes Error in Data ignorable"""
+
+
+📍.IGNORE
+🎮 df.write.format('csv')\
+        .mode('ignore')\
+           .option('path','/Volumes/workspace/pyspark_code/my_data(spark)/BigMart Sales')\
+              .save()                                                                                 
+
+
+
+                                                                      ==========------------==========
+                                                                    👾Saving Data in Package File Format
+                                                                      ==========------------==========
+📍 Parquet files
+🎮 df.write.format('parquet')\
+        .mode('overwrite')\
+           .save('/Volumes/workspace/pyspark_code/my_data(spark)/BigMartSales')
+
+
+                                                                                      SPARK SQL
+                                                                          ============-----------============
+                                                                          🗿 TABLE
+                                                                          👾step 1: Creating a managed table to use SQL🎮
+                                                                          ============-----------============
+
+📍.TABLE 
+🎮 df.write.format('Delta')\
+       .mode('overwrite')\
+          .saveAsTable('ur_table')
+
+📍.Creating Temp Table
+#step 1
+🎮 df.createTempView('my_view')
+
+📍Step 3:
+%sql
+🎮 Select * from my_view
+
+                                                 📍.Sql Filtering()
+%sql
+select * from my_view where Outlet_Size = 'Medium'
+
+
+                                                                
+                                                                            ===========------------===========
+                                                                                Converting Sql to df
+                                                                            ===========------------===========
+
+📍.SQL(Python)
+🎮 df_sql = spark.sql("select * from my_view where Outlet_Size = 'Small'").display()
 
